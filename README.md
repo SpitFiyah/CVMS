@@ -2,6 +2,8 @@
 
 CVMS is an academic Oracle 11g XE project for connecting public disclosures to the inventory and remediation work of a fictional organization. Python archives and stages source data, while Oracle owns the relational model, publication, business procedures, audit history and reports.
 
+For a classroom demo, follow the [Windows and Linux showcase setup](docs/showcase-setup.md). It covers first-time installation, opening the SQL console, GUI connection settings, and a ready-to-run query script.
+
 ## Quick start with Docker
 
 You need Git, Python 3, and a running Docker Engine with Docker Compose v2. The Oracle 11g XE image used here targets Linux x86-64. The database container includes SQL*Plus, and the loader container includes the Python Oracle driver and client libraries.
