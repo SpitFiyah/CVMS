@@ -1,0 +1,217 @@
+digraph CVMS {
+graph [rankdir=LR, bgcolor="white", pad=0.5, nodesep=0.27, ranksep=1.0,
+       splines=spline, outputorder=edgesfirst, fontname="DejaVu Sans",
+       labelloc=t, labeljust=l, label=<
+<FONT POINT-SIZE="28"><B>CVMS | Core schema</B></FONT><BR ALIGN="LEFT"/>
+<FONT POINT-SIZE="15">Chen ER diagram · 16 entities · 20 relationships</FONT><BR ALIGN="LEFT"/>
+<FONT POINT-SIZE="11">Rectangles: entities · Diamonds: relationships · Ovals: attributes · Underline: primary key</FONT><BR ALIGN="LEFT"/>
+<FONT POINT-SIZE="11">Endpoint (min,max): relationships per instance of that entity. N = many. Selected descriptive attributes shown.</FONT><BR ALIGN="LEFT"/>
+<FONT POINT-SIZE="11">Composite FK: VULNERABILITY (last_applied_run_id, source_id) → IMPORT_RUN (run_id, source_id).</FONT><BR ALIGN="LEFT"/>
+>];
+node [fontname="DejaVu Sans", fontsize=11, penwidth=1.3, color="#334155"];
+edge [dir=none, fontname="DejaVu Sans", fontsize=10, fontcolor="#334155", color="#64748b", penwidth=1.2];
+subgraph cluster_data_source { graph [label="", style=invis, margin=12];
+data_source [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="DATA_SOURCE"];
+data_source_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>source_id</U>>];
+data_source -> data_source_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+data_source_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<source_name>];
+data_source -> data_source_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_import_run { graph [label="", style=invis, margin=12];
+import_run [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="IMPORT_RUN"];
+import_run_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>run_id</U>>];
+import_run -> import_run_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+import_run_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<started_at>];
+import_run -> import_run_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+import_run_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<status>];
+import_run -> import_run_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_import_reject { graph [label="", style=invis, margin=12];
+import_reject [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="IMPORT_REJECT"];
+import_reject_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>run_id</U>>];
+import_reject -> import_reject_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+import_reject_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>row_locator</U>>];
+import_reject -> import_reject_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+import_reject_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<reason>];
+import_reject -> import_reject_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_vulnerability { graph [label="", style=invis, margin=12];
+vulnerability [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="VULNERABILITY"];
+vulnerability_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>vuln_id</U>>];
+vulnerability -> vulnerability_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+vulnerability_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<cve_id>];
+vulnerability -> vulnerability_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+vulnerability_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<cvss_score>];
+vulnerability -> vulnerability_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+vulnerability_attr_3 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<severity>];
+vulnerability -> vulnerability_attr_3 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_applicability_config { graph [label="", style=invis, margin=12];
+applicability_config [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="APPLICABILITY_\nCONFIG"];
+applicability_config_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>config_id</U>>];
+applicability_config -> applicability_config_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+applicability_config_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<config_ordinal>];
+applicability_config -> applicability_config_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+applicability_config_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<original_config>];
+applicability_config -> applicability_config_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_software { graph [label="", style=invis, margin=12];
+software [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="SOFTWARE"];
+software_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>software_id</U>>];
+software -> software_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+software_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<cpe_part>];
+software -> software_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+software_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<cpe_vendor>];
+software -> software_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+software_attr_3 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<cpe_product>];
+software -> software_attr_3 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_vuln_software { graph [label="", style=invis, margin=12];
+vuln_software [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="VULN_SOFTWARE"];
+vuln_software_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>config_id</U>>];
+vuln_software -> vuln_software_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+vuln_software_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>criterion_path</U>>];
+vuln_software -> vuln_software_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+vuln_software_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<cpe_uri>];
+vuln_software -> vuln_software_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+vuln_software_attr_3 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<vulnerable_flag>];
+vuln_software -> vuln_software_attr_3 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_vuln_reference { graph [label="", style=invis, margin=12];
+vuln_reference [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="VULN_REFERENCE"];
+vuln_reference_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>reference_id</U>>];
+vuln_reference -> vuln_reference_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+vuln_reference_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<reference_url>];
+vuln_reference -> vuln_reference_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_reference_tag { graph [label="", style=invis, margin=12];
+reference_tag [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="REFERENCE_TAG"];
+reference_tag_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>reference_id</U>>];
+reference_tag -> reference_tag_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+reference_tag_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>tag</U>>];
+reference_tag -> reference_tag_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_asset { graph [label="", style=invis, margin=12];
+asset [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="ASSET"];
+asset_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>asset_id</U>>];
+asset -> asset_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+asset_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<asset_name>];
+asset -> asset_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+asset_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<environment>];
+asset -> asset_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_asset_software { graph [label="", style=invis, margin=12];
+asset_software [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="ASSET_SOFTWARE"];
+asset_software_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>installation_id</U>>];
+asset_software -> asset_software_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+asset_software_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<installation_slot>];
+asset_software -> asset_software_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+asset_software_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<installed_version>];
+asset_software -> asset_software_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_asset_vulnerability { graph [label="", style=invis, margin=12];
+asset_vulnerability [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="ASSET_VULNERABILITY"];
+asset_vulnerability_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>asset_vuln_id</U>>];
+asset_vulnerability -> asset_vulnerability_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+asset_vulnerability_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<status>];
+asset_vulnerability -> asset_vulnerability_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+asset_vulnerability_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<verification_status>];
+asset_vulnerability -> asset_vulnerability_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_analyst { graph [label="", style=invis, margin=12];
+analyst [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="ANALYST"];
+analyst_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>analyst_id</U>>];
+analyst -> analyst_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+analyst_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<analyst_name>];
+analyst -> analyst_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+analyst_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<email>];
+analyst -> analyst_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_finding_evidence { graph [label="", style=invis, margin=12];
+finding_evidence [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="FINDING_EVIDENCE"];
+finding_evidence_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>evidence_id</U>>];
+finding_evidence -> finding_evidence_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+finding_evidence_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<disposition>];
+finding_evidence -> finding_evidence_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+finding_evidence_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<source_locator>];
+finding_evidence -> finding_evidence_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_remediation { graph [label="", style=invis, margin=12];
+remediation [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="REMEDIATION"];
+remediation_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>remediation_id</U>>];
+remediation -> remediation_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+remediation_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<status>];
+remediation -> remediation_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+remediation_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<due_date>];
+remediation -> remediation_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+subgraph cluster_remediation_history { graph [label="", style=invis, margin=12];
+remediation_history [shape=box, style=filled, fillcolor="#e8f0fc", fontsize=12, margin="0.16,0.12", label="REMEDIATION_HISTORY"];
+remediation_history_attr_0 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<<U>history_id</U>>];
+remediation_history -> remediation_history_attr_0 [color="#a8b5c5", penwidth=0.8, weight=1];
+remediation_history_attr_1 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<old_status>];
+remediation_history -> remediation_history_attr_1 [color="#a8b5c5", penwidth=0.8, weight=1];
+remediation_history_attr_2 [shape=ellipse, style=filled, fillcolor="#f8fafc", color="#94a3b8", fontsize=10, margin="0.10,0.05", label=<new_status>];
+remediation_history -> remediation_history_attr_2 [color="#a8b5c5", penwidth=0.8, weight=1];
+}
+relationship_0 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="starts"];
+data_source -> relationship_0 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_0 -> import_run [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_1 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="provides"];
+data_source -> relationship_1 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_1 -> vulnerability [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_2 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="records"];
+import_run -> relationship_2 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_2 -> import_reject [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_3 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="publishes"];
+import_run -> relationship_3 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_3 -> vulnerability [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_4 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="has\nconfig"];
+vulnerability -> relationship_4 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_4 -> applicability_config [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_5 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="contains"];
+applicability_config -> relationship_5 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_5 -> vuln_software [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_6 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="identifies"];
+software -> relationship_6 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_6 -> vuln_software [headlabel="(0,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_7 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="cites"];
+vulnerability -> relationship_7 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_7 -> vuln_reference [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_8 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="tagged\nwith"];
+vuln_reference -> relationship_8 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_8 -> reference_tag [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_9 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="hosts"];
+asset -> relationship_9 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_9 -> asset_software [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_10 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="installed\nas"];
+software -> relationship_10 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_10 -> asset_software [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_11 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="has\nfinding"];
+asset -> relationship_11 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_11 -> asset_vulnerability [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_12 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="detected\nas"];
+vulnerability -> relationship_12 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_12 -> asset_vulnerability [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_13 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="supported\nby"];
+asset_vulnerability -> relationship_13 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_13 -> finding_evidence [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_14 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="traces"];
+import_run -> relationship_14 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_14 -> finding_evidence [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_15 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="reviews"];
+analyst -> relationship_15 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_15 -> finding_evidence [headlabel="(0,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_16 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="receives"];
+asset_vulnerability -> relationship_16 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_16 -> remediation [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_17 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="handles"];
+analyst -> relationship_17 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_17 -> remediation [headlabel="(0,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_18 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="records"];
+remediation -> relationship_18 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_18 -> remediation_history [headlabel="(1,1)", labeldistance=1.8, labelangle=-25, weight=5];
+relationship_19 [shape=diamond, style=filled, fillcolor="#fff4d6", color="#b78121", fontsize=10, margin="0.06,0.03", label="changes"];
+analyst -> relationship_19 [taillabel="(0,N)", labeldistance=1.8, labelangle=25, weight=5];
+relationship_19 -> remediation_history [headlabel="(0,1)", labeldistance=1.8, labelangle=-25, weight=5];
+}
